@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+KR:wght@400;500;600&display=swap');
+
+:root {
+  font-family: 'DM Sans', 'Noto Serif KR', sans-serif;
+  --sans: 'DM Sans', 'Noto Serif KR', sans-serif;
+  --serif: 'Noto Serif KR', 'Times New Roman', serif;
+  color: #f1e8d8;
+  background: #3a101d;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+::selection {
+  color: #260a13;
+  background: #e2c99b;
+}
+
+a:focus-visible {
+  outline: 2px solid #e2c99b;
+  outline-offset: 4px;
+}
