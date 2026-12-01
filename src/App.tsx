@@ -16,6 +16,8 @@ type QuoteState =
 const stockSymbols = [
   { symbol: 'AAPL', name: 'Apple Inc.' },
   { symbol: 'NVDA', name: 'NVIDIA Corporation' },
+  { symbol: 'INTC', name: 'Intel Corporation' },
+  { symbol: 'MSFT', name: 'Microsoft Corporation' },
 ]
 
 function isFinnhubQuote(value: unknown): value is FinnhubQuote {
