@@ -13,12 +13,14 @@ type QuoteState =
   | { status: 'error'; message: string }
   | { status: 'loaded'; quote: FinnhubQuote }
 
-const stockSymbols = [
-  { symbol: 'AAPL', name: 'Apple Inc.' },
-  { symbol: 'NVDA', name: 'NVIDIA Corporation' },
-  { symbol: 'INTC', name: 'Intel Corporation' },
-  { symbol: 'MSFT', name: 'Microsoft Corporation' },
-]
+const marketAssets = [
+  { symbol: 'AAPL', name: 'Apple Inc.', publiclyTraded: true },
+  { symbol: 'NVDA', name: 'NVIDIA Corporation', publiclyTraded: true },
+  { symbol: 'INTC', name: 'Intel Corporation', publiclyTraded: true },
+  { symbol: 'MSFT', name: 'Microsoft Corporation', publiclyTraded: true },
+  { symbol: 'ANTHROPIC', name: 'Anthropic', publiclyTraded: false },
+  { symbol: 'TSLA', name: 'Tesla, Inc.', publiclyTraded: true },
+] as const
 
 function isFinnhubQuote(value: unknown): value is FinnhubQuote {
   return (
@@ -118,6 +120,21 @@ function StockQuote({ symbol, name }: { symbol: string; name: string }) {
           </span>
         </div>
       )}
+    </article>
+  )
+}
+
+function PrivateCompanyCard({ symbol, name }: { symbol: string; name: string }) {
+  return (
+    <article className="stock-card" aria-label={`${name}, 비상장 기업`}>
+      <div className="stock-identity">
+        <span className="stock-symbol">{symbol}</span>
+        <span className="stock-company">{name}</span>
+      </div>
+      <div className="stock-data">
+        <strong className="private-label">NOT LISTED</strong>
+        <span className="stock-status">비상장 기업 · 공개 주가 없음</span>
+      </div>
     </article>
   )
 }
@@ -266,8 +283,12 @@ function App() {
               <span>미국 주식 시세 · USD</span>
             </div>
             <div className="stock-grid">
-              {stockSymbols.map((stock) => (
-                <StockQuote key={stock.symbol} {...stock} />
+              {marketAssets.map((asset) => (
+                asset.publiclyTraded ? (
+                  <StockQuote key={asset.symbol} symbol={asset.symbol} name={asset.name} />
+                ) : (
+                  <PrivateCompanyCard key={asset.symbol} symbol={asset.symbol} name={asset.name} />
+                )
               ))}
             </div>
           </section>
